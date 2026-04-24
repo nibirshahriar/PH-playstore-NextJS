@@ -4,7 +4,7 @@ import React from "react";
 import AppCard from "../UI/AppCard";
 import Link from "next/link";
 
-import UseApps from "../Hook/UseApps";
+import UseApps from "../hooks/useApps";
 import { HashLoader } from "react-spinners";
 // import useApps from "../Hook/UseApps";
 

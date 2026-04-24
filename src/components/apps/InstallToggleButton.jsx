@@ -1,14 +1,29 @@
-'use client'
+"use client";
 
-import React from 'react';
+import { InstallAppsContext } from "@/context/install.context";
+import React, { useContext } from "react";
+import { toast } from "react-toastify";
 
-const InstallToggleButton = () => {
+const InstallToggleButton = ({ app }) => {
+  const { installedApps, setInstalledApps } = useContext(InstallAppsContext);
 
-const handleInstallNow=()=>{
-console.log('x')
-}
+  const handleInstallNow = () => {
+    // console.log("x");
+    setInstalledApps([...installedApps, app]);
+    toast.success(`${app.title} is installed!`);
+  };
 
-    return <button className="btn btn-primary" onClick={handleInstallNow}>Install Now</button>;
+  const isInstalled = installedApps.find((a) => a.id === app.id);
+
+  return (
+    <button
+      disabled={isInstalled ? true : false}
+      className={`btn ${isInstalled ? "opacity-100" : "bg-purple-500"} text-white`}
+      onClick={handleInstallNow}
+    >
+      Install Now
+    </button>
+  );
 };
 
 export default InstallToggleButton;
